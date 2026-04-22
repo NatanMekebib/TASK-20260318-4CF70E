@@ -1,0 +1,36 @@
+server:
+  addr: ":8080"
+  static_dir: "../frontend/dist"      # served at "/" if it exists
+  request_timeout_seconds: 60
+
+database:
+  dsn: "pharmaops:pharmaops@tcp(127.0.0.1:3306)/pharmaops?parseTime=true&charset=utf8mb4&loc=UTC"
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime_seconds: 1800
+
+auth:
+  jwt_secret_file: "storage/keys/jwt.key"
+  token_ttl_hours: 8
+  bcrypt_cost: 12
+  login_max_attempts: 5
+  login_lockout_minutes: 15
+
+crypto:
+  data_key_file: "storage/keys/data.key"
+
+storage:
+  uploads_dir: "storage/uploads"
+  chunks_dir: "storage/chunks"
+  exports_dir: "storage/exports"
+  chunk_size_bytes: 5242880           # 5 MiB
+  chunk_ttl_hours: 24
+  max_file_size_bytes: 10737418240    # 10 GiB
+
+scheduler:
+  tick_seconds: 60
+  expiry_reminder_window_days: 30     # default; per-institution override possible
+
+match:
+  similar_threshold: 0.35
+  similar_top_n: 10

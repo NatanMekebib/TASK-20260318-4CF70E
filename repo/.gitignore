@@ -1,0 +1,22 @@
+# Backend
+backend/server
+backend/config.yaml
+backend/storage/uploads/*
+backend/storage/chunks/*
+backend/storage/exports/*
+backend/storage/keys/*
+!backend/storage/uploads/.gitkeep
+!backend/storage/chunks/.gitkeep
+!backend/storage/exports/.gitkeep
+!backend/storage/keys/.gitkeep
+
+# Frontend
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Editor / OS
+.DS_Store
+.idea
+.vscode
+*.log
